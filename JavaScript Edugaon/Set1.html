@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java script Practice 01</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        .Message{
+            color: coral;
+            font-size: 50px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- My experimental text are their -->
+    <p id="text" class="Message">Good bye Java.. I miss you.</p>
+    <p id="greeting" class="Message">Say hello to your new Language</p>
+
+    <button onclick="Apoligies()">Apoligies</button>
+    <button onclick="Showmsg()" >Say hello</button>
+    <button onclick="Changecolor()">Switch to dark mode</button>
+    <button onclick="showtime()">Time</button>
+    <p id="time" class="Message"></p>
+
+    <script>
+        function Apoligies(){
+            document.getElementById("text").innerHTML="Apna sath yahi takk tha";
+        }
+        function Showmsg(){
+            document.getElementById("greeting").innerHTML="Hello JavaScript ";
+        }
+        function showtime(){
+            document.getElementById("time").innerHTML= Date();
+        }
+        function Changecolor(){
+            document.body.style.backgroundColor = "black";
+        }
+ 
+        function ChangeMyName(){
+            
+        }
+
+
+    </script>
+</body>
+</html>

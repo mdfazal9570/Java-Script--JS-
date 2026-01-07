@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Conditioner</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        img{
+            height: 400px;
+            width: 400px;
+        }
+        .btn1st{
+            border-radius: 50%;
+            height: 50px;
+            width: 50px;
+        }
+         .btn2nd{
+            border-radius: 50%;
+            height: 50px;
+            width: 50px;
+            margin-left: 5px;
+        }
+        .btn{
+            height: 25px;
+            width: 70px;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+            margin-left: 5px;
+        }
+        #remote{
+            height: 350px;
+            width: 150px;
+            background-color: darkgray;
+            margin-left: 50px;
+            margin-bottom: 50px;
+            border: 1px solid black;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .display{
+            width: 130px;
+            height: 30px;
+            background-color: darkolivegreen;
+            border: 1px solid black
+            ;
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="Ac_container">
+        <img src="air-conditioner.svg" alt="AC">
+    </div>
+    <div id="remote">
+        <div class="display">
+            <p></p>
+        </div>
+        <button class="btn1st">ON</button>
+        <button class="btn2nd">OFF</button>
+        <button class="btn">Temp</button>
+        <button class="btn">Fan</button>
+        <button class="btn">Turbo</button>
+    </div>
+    <script></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math_random_floor</title>
+</head>
+<body>
+    
+    <script>
+        //random math no. genrate in decimal
+        let randomDecimal = Math.random();
+        console.log(randomDecimal);
+        let randomInteger = Math.floor(Math.random()); //error frequently gives 0 only! | because math.floor can give down integer value!
+        console.log(randomInteger);
+
+        //Math.ceil ka use!
+        let x = Math.ceil(Math.random());//error frequently gives 1 only! | because math.ceil can give up integer value!
+        console.log(x);
+
+        //error solution
+        let randomInt = Math.floor(Math.random()*9); //now it's give me to one digit random value!
+        console.log(randomInt);
+    </script>
+</body>
+</html>

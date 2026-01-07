@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fan ON/OFF</title>
+    <style>
+        h1{
+            text-align: center;
+        }
+        #main_block{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        #Fan{
+            height: 500px;
+            width: 500px;
+            animation: spin 0s linear infinite;
+        }
+        @keyframes spin {
+            0%{
+                transform: rotate(0deg);
+            }
+            100%{
+                transform: rotate(360deg);
+            }
+        }
+        .btn{
+            height: 50px;
+            width: 100px;
+            border-radius: 20px;
+            margin-left: 20px;
+            font-size: larger;
+            font-weight: 600;
+        }
+        .ON{
+            background-color: green;
+        }
+        .OFF{
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rinki Di Ka Fan</h1>
+    <div id="main_block">
+    <div id="Main">
+        <img id="Fan" src="fan-svgrepo-com.svg" alt="Fan">
+    </div>
+    <button class="btn OFF" type="button" onclick="FanOff()">OFF</button>
+    <button class="btn ON" type="button" onclick="FanON()">On</button>
+    </div>
+    <script>
+        function FanON(){
+            document.getElementById("Fan").style.animationDuration = "1s";
+        }
+        function FanOff(){
+            document.getElementById("Fan").style.animationDuration = "0s"
+        }
+    </script>
+</body>
+</html>

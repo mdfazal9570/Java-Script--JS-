@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elegiblity checker</title>
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+      }
+      .Display {
+        height: 50px;
+        width: 500px;
+        background-color: cadetblue;
+        margin-right: 10px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #main_block {
+        height: 100vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      h1 {
+        color: white;
+        margin-top: 20px;
+      }
+      #block {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        background-color: black;
+      }
+      .btn {
+        height: 50px;
+        border-radius: 10px;
+        background-color: lightcoral;
+        padding: 5px;
+        font-weight: 600;
+      }
+      .Message {
+        font-size: 30px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="block">
+      <div id="head">
+        <h1>Voter Elegiblity Checker</h1>
+      </div>
+      <div id="main_block">
+        <div id="Eligiblity" class="Display">
+          <!-- <input type="number" id="Age_input" placeholder="age" /> -->
+          <p id="Criteria1" class="Message">
+            Your Eligiblity are showing here!
+          </p>
+          <!-- <p id="Criteria2" class="Message"></p> -->
+          <!-- <p id="Criteria3" class="Message"></p> -->
+        </div>
+        <button onclick="Showme_Criteria()" class="btn">
+          Check eligiblity
+        </button>
+      </div>
+    </div>
+    <script>
+      function Showme_Criteria() {
+        //   const age_input = getElementById("Age_input");
+        //   const age_value = age_input.value;
+        //   const age = parseInt(age_value, 10);
+        let age = 5;
+        console.log(age);
+        if (age >= 18) {
+          document.getElementById("Criteria1").innerHTML =
+            "You are eligible for vote";
+        } else if (age < 18 && age > 15) {
+          document.getElementById("Criteria1").innerHTML =
+            "You are not eligible for vote";
+        } else {
+          document.getElementById("Criteria1").innerHTML =
+            "Munna h Munna pehle bada hoja $#%$#";
+        }
+      }
+    </script>
+  </body>
+</html>

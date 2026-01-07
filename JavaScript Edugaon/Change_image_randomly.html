@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random image generate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body{
+            background-image: url("pexels-eberhardgross-1421903.jpg");
+            background-size: cover;
+            display: flex;
+            justify-content: flex-end;
+        }
+        button{
+            margin-top: 20px;
+            margin-right: 20px;
+            height: 40px;
+            width: 250px;
+            border-radius: 50px;
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            font-size: 20px;
+        }
+    </style>
+
+</head>
+<body id="body">
+    <button onclick="changeImage()">Change background <i class="fa-solid fa-arrow-right"></i></button>
+
+    <script>
+        const body = document.getElementById('body').style
+        const images = ['url("pexels-eberhardgross-1428277.jpg")','url("pexels-eberhardgross-2098428.jpg")','url("pexels-eberhardgross-33148790.jpg")','url("pexels-george-desipris-1028637.jpg")','url("pexels-eberhardgross-1421903.jpg")']
+
+        function changeImage(){
+            body.backgroundImage = images[Math.floor(Math.random()*images.length)]
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic light</title>
+    <style>
+        #main_block{
+            height: 350px;
+            width: 150px;
+            border: 1px solid black;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .light{
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+            border-radius: 50%;
+        }
+        .btn{
+            height: 40px;
+            width: 100px;
+            background-color: burlywood;
+            /* border: none; */
+            border-radius: 20%;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main_block" >
+        <div id="red" class="light"></div>
+        <div id="yellow" class="light"></div>
+        <div id="green" class="light"></div>
+    </div>
+    <button onclick="traffic('red')" class="btn" type="button">Red Light</button>
+    <button onclick="traffic('yellow')" class="btn" type="button">yellow Light</button>
+    <button onclick="traffic('green')" class="btn" type="button">green Light</button>
+    <script>
+        function traffic(color){
+            document.getElementById("red").style.backgroundColor = "white";
+            document.getElementById("yellow").style.backgroundColor = "white";
+            document.getElementById("green").style.backgroundColor = "white";
+
+            if(color === "red"){
+                document.getElementById("red").style.backgroundColor = "red";
+            }
+            else if(color === "yellow"){
+                document.getElementById("yellow").style.backgroundColor = "yellow";
+            }
+            else if(color === "green"){
+                document.getElementById("green").style.backgroundColor = "green";
+            }
+        }
+
+    </script>
+</body>
+</html>

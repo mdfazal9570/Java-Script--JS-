@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Popup effect</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Archivo", sans-serif;
+      }
+      body {
+        text-align: center;
+        background-color: black;
+      }
+      h1 {
+        color: white;
+        margin-top: 20px;
+        /* -webkit-text-stroke: 1.5px rgb(22, 123, 206); */
+        text-shadow: 0px 0px 10px rgb(22, 123, 206), 0px 0px 30px rgb(22, 123, 206), 0px 0px 70px rgb(22, 123, 206)  ;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        margin-top: 30vh;
+      }
+      .product_container {
+        display: flex;
+        gap: 10px;
+      }
+      .product {
+        border: 1px solid white;
+      }
+      .product:hover {
+        transition: 1s;
+        transform: scale(1.2);
+      }
+      .preview1 {
+        width: 400px;
+        height: 450px;
+        position: absolute;
+        top: 0px;
+        margin-top: 25vh;
+        margin-left: 80vh;
+        background-color: #ffffff;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 20px;
+        display: none;
+      }
+
+      .preview2 {
+        width: 400px;
+        height: 450px;
+        position: absolute;
+        top: 0px;
+        margin-top: 25vh;
+        margin-left: 80vh;
+        background-color: #ffffff;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 20px;
+        display: none;
+      }
+
+      .preview3 {
+        width: 400px;
+        height: 450px;
+        position: absolute;
+        top: 0px;
+        margin-top: 25vh;
+        margin-left: 80vh;
+        background-color: #ffffff;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 20px;
+        display: none;
+      }
+
+      .preview4 {
+        width: 400px;
+        height: 450px;
+        position: absolute;
+        top: 0px;
+        margin-top: 25vh;
+        margin-left: 80vh;
+        background-color: #ffffff;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 20px;
+        display: none;
+      }
+
+      .preview5 {
+        width: 400px;
+        height: 450px;
+        position: absolute;
+        top: 0px;
+        margin-top: 25vh;
+        margin-left: 80vh;
+        background-color: #ffffff;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        border-radius: 20px;
+        display: none;
+      }
+
+      /* Common code for each preview */
+
+      .card {
+        height: 60%;
+        width: 100%;
+        background-size: cover;
+        overflow: hidden;
+        border: 5px solid white;
+        border-bottom: 2px solid rgb(255, 255, 255);
+        border-radius: 30px;
+        position: relative;
+      }
+      .card:hover .text_area {
+        width: 100%;
+        height: 40%;
+        background-color: rgba(255, 255, 255, 0.801);
+        position: absolute;
+        bottom: 0px;
+        transition: 1s;
+        /* border-bottom: 2px solid black; */
+      }
+      .subcard {
+        height: 40%;
+        width: 100%;
+        /* background-color: blue; */
+        border: 5px solid white;
+        border-top: none;
+        border-radius: 30px;
+        position: relative;
+        margin-top: 10px;
+      }
+      .text {
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+      }
+      .card:hover .text {
+        display: block;
+        transition: 1s;
+      }
+      .title {
+        display: none;
+      }
+      .card:hover .title {
+        display: block;
+        transition: 1s;
+      }
+
+      .details {
+        font-size: 15px;
+        text-align: start;
+        margin-left: 10px;
+      }
+      .main_title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* Neon button effect code */
+      a {
+        position: relative;
+        display: inline-block;
+        padding: 10px 15px;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #2196f3;
+        font-size: 16px;
+        overflow: hidden;
+        transition: 0.2s;
+        /* border: 1px solid black; */
+      }
+
+      a:hover {
+        color: rgb(24, 24, 24);
+        background: #2196f3;
+        box-shadow: 0 0 10px #2196f3, 0 0 30px #2196f3, 0 0 70px #2196f3;
+        transition-delay: 1s;
+      }
+
+      /* Snack border effect */
+      a span {
+        position: absolute;
+        display: block;
+      }
+      /* Top snack effect */
+      a span:nth-child(1) {
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #2196f3);
+      }
+
+      a:hover span:nth-child(1) {
+        left: 100%;
+        transition: 1s;
+      }
+
+      /* Bottom snack effect */
+      a span:nth-child(3) {
+        bottom: 0;
+        right: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(270deg, transparent, #2196f3);
+      }
+
+      a:hover span:nth-child(3) {
+        right: 100%;
+        transition: 1s;
+        transition-delay: 0.5s;
+      }
+
+      /* Right snack effect */
+      a span:nth-child(2) {
+        top: -100%;
+        right: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, transparent, #2196f3);
+      }
+
+      a:hover span:nth-child(2) {
+        top: 100%;
+        transition: 1s;
+        transition-delay: 0.25s;
+      }
+
+      /* Left snack effect */
+      a span:nth-child(4) {
+        bottom: -100%;
+        left: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(360deg, transparent, #2196f3);
+      }
+
+      a:hover span:nth-child(4) {
+        bottom: 100%;
+        transition: 1s;
+        transition-delay: 0.75s;
+      }
+
+      .cut{
+        position: absolute;
+        right: 15px;
+        top: 15px;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Avengers : Marbel Studio</h1>
+
+    <div class="container">
+      <div class="product_container">
+        <div onclick="Popup1()" class="product">
+          <img
+            class="mi"
+            src="The_Avengers_(2012_film)_poster.jpg"
+            alt="The Avengers"
+          />
+        </div>
+        <div onclick="Popup2()" class="product">
+          <img src="Avengers_Age_of_Ultron_poster.jpg" alt="The Avengers" />
+        </div>
+        <div onclick="Popup3()" class="product">
+          <img src="Avengers_Infinity_War_poster.jpg" alt="The Avengers" />
+        </div>
+        <div onclick="Popup4()" class="product">
+          <img src="Avengers_Endgame_poster.jpg" alt="The Avengers" />
+        </div>
+        <div onclick="Popup5()" class="product">
+          <img src="Captain_America_Civil_War_poster.jpg" alt="The Avengers" />
+        </div>
+      </div>
+    </div>
+    <div id="p1" class="preview1 same">
+      <div
+        style="background-image: url(avengers-vm16xv4a69smdauy.jpg)"
+        class="card"
+      >
+        <i onclick="cutPopup()" class="fa-solid fa-xmark cut"></i>
+        <div class="text_area">
+          <h3 class="title">The Avengers</h3>
+          <p class="text">
+            S.H.I.E.L.D. leader Nick Fury is compelled to launch the Avengers
+            programme when Loki poses a threat to planet Earth. But the
+            superheroes must learn to work together if they are to stop him in
+            time.
+          </p>
+        </div>
+      </div>
+      <div class="subcard">
+        <p class="details">
+          <span class="main_title">Release date:</span>
+          <span> 27 April 2012 (India)</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Director: </span> <span> Joss Whedon</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Music by: </span>
+          <span> Alan Silvestri</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Adapted from: </span>
+          <span> Avengers, The Mighty Avengers</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Running time: </span> <span> 2h 23m</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Distributed by: </span>
+          <span> Walt Disney Pictures, Paramount Pictures,</span>
+        </p>
+        <!-- <button type="button" class="watch_now">Watch Now </button> -->
+
+        <a href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Watch Now
+        </a>
+      </div>
+    </div>
+    <div id="p2" class="preview2 same">
+      <div style="background-image: url(avengers-tag.webp)" class="card">
+        <i onclick="cutPopup()" class="fa-solid fa-xmark cut"></i>
+        <div class="text_area">
+          <h3 class="title">The Avengers</h3>
+          <p class="text">
+            S.H.I.E.L.D. leader Nick Fury is compelled to launch the Avengers
+            programme when Loki poses a threat to planet Earth. But the
+            superheroes must learn to work together if they are to stop him in
+            time.
+          </p>
+        </div>
+      </div>
+      <div class="subcard">
+        <p class="details">
+          <span class="main_title">Release date:</span>
+          <span> 27 April 2012 (India)</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Director: </span> <span> Joss Whedon</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Music by: </span>
+          <span> Alan Silvestri</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Adapted from: </span>
+          <span> Avengers, The Mighty Avengers</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Running time: </span> <span> 2h 23m</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Distributed by: </span>
+          <span> Walt Disney Pictures, Paramount Pictures,</span>
+        </p>
+        <!-- <button type="button" class="watch_now">Watch Now </button> -->
+
+        <a href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Watch Now
+        </a>
+      </div>
+    </div>
+
+    <div id="p3" class="preview3 same">
+      <div
+        style="background-image: url(avengersinfinitywar_lob_mas_hlf_01_3.jpg)"
+        class="card"
+      >
+        <i onclick="cutPopup()" class="fa-solid fa-xmark cut"></i>
+        <div class="text_area">
+          <h3 class="title">The Avengers</h3>
+          <p class="text">
+            S.H.I.E.L.D. leader Nick Fury is compelled to launch the Avengers
+            programme when Loki poses a threat to planet Earth. But the
+            superheroes must learn to work together if they are to stop him in
+            time.
+          </p>
+        </div>
+      </div>
+      <div class="subcard">
+        <p class="details">
+          <span class="main_title">Release date:</span>
+          <span> 27 April 2012 (India)</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Director: </span> <span> Joss Whedon</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Music by: </span>
+          <span> Alan Silvestri</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Adapted from: </span>
+          <span> Avengers, The Mighty Avengers</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Running time: </span> <span> 2h 23m</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Distributed by: </span>
+          <span> Walt Disney Pictures, Paramount Pictures,</span>
+        </p>
+        <!-- <button type="button" class="watch_now">Watch Now </button> -->
+
+        <a href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Watch Now
+        </a>
+      </div>
+    </div>
+
+    <div id="p4" class="preview4 same">
+      <div style="background-image: url(compose.webp)" class="card">
+        <i onclick="cutPopup()" class="fa-solid fa-xmark cut"></i>
+        <div class="text_area">
+          <h3 class="title">The Avengers</h3>
+          <p class="text">
+            S.H.I.E.L.D. leader Nick Fury is compelled to launch the Avengers
+            programme when Loki poses a threat to planet Earth. But the
+            superheroes must learn to work together if they are to stop him in
+            time.
+          </p>
+        </div>
+      </div>
+      <div class="subcard">
+        <p class="details">
+          <span class="main_title">Release date:</span>
+          <span> 27 April 2012 (India)</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Director: </span> <span> Joss Whedon</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Music by: </span>
+          <span> Alan Silvestri</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Adapted from: </span>
+          <span> Avengers, The Mighty Avengers</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Running time: </span> <span> 2h 23m</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Distributed by: </span>
+          <span> Walt Disney Pictures, Paramount Pictures,</span>
+        </p>
+        <!-- <button type="button" class="watch_now">Watch Now </button> -->
+
+        <a href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Watch Now
+        </a>
+      </div>
+    </div>
+
+    <div id="p5" class="preview5 same">
+      <div style="background-image: url(civil\ war.jpg)" class="card">
+        <i onclick="cutPopup()" class="fa-solid fa-xmark cut"></i>
+        <div class="text_area">
+          <h3 class="title">The Avengers</h3>
+          <p class="text">
+            S.H.I.E.L.D. leader Nick Fury is compelled to launch the Avengers
+            programme when Loki poses a threat to planet Earth. But the
+            superheroes must learn to work together if they are to stop him in
+            time.
+          </p>
+        </div>
+      </div>
+      <div class="subcard">
+        <p class="details">
+          <span class="main_title">Release date:</span>
+          <span> 27 April 2012 (India)</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Director: </span> <span> Joss Whedon</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Music by: </span>
+          <span> Alan Silvestri</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Adapted from: </span>
+          <span> Avengers, The Mighty Avengers</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Running time: </span> <span> 2h 23m</span>
+        </p>
+        <p class="details">
+          <span class="main_title">Distributed by: </span>
+          <span> Walt Disney Pictures, Paramount Pictures,</span>
+        </p>
+        <!-- <button type="button" class="watch_now">Watch Now </button> -->
+
+        <a href="#">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          Watch Now
+        </a>
+      </div>
+    </div>
+
+    <script>
+      function Popup1() {
+        document.getElementById("p1").style.display = "flex";
+      }
+      function Popup2() {
+        document.getElementById("p2").style.display = "flex";
+      }
+      function Popup3() {
+        document.getElementById("p3").style.display = "flex";
+      }
+      function Popup4() {
+        document.getElementById("p4").style.display = "flex";
+      }
+      function Popup5() {
+        document.getElementById("p5").style.display = "flex";
+      }
+      function cutPopup(){
+        document.getElementById("p1").style.display = "none"
+        document.getElementById("p2").style.display = "none"
+        document.getElementById("p3").style.display = "none"
+        document.getElementById("p4").style.display = "none"
+        document.getElementById("p5").style.display = "none"
+      }
+    </script>
+  </body>
+</html>

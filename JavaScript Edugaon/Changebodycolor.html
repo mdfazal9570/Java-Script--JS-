@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body color changer</title>
+    <style>
+        body{
+            background-color: white;
+            display: flex;
+            justify-content: center;
+        }
+        button{
+            margin-top: 50vh;
+            height: 50px;
+            width: 150px;
+            border-radius: 20px;
+            background-color: aqua;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow:  3px 3px 3px 2px;
+        }
+
+    </style>
+</head>
+<body id="body">
+    <button onclick="changeColor()" >Change color</button>
+    <script>
+        const body = document.getElementById('body').style
+        const colors = ["black","blue","red","purple","grey","pink","white","yellow","orange","green"]
+
+        function changeColor(){
+            body.backgroundColor = colors[Math.floor(Math.random()*colors.length)]
+        }
+        console.log(colors);
+
+    </script>
+</body>
+</html>
