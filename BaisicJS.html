@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BasicJS</title>
+  </head>
+  <body>
+    <!-- Variable (var, Let, const) (Declaration & Initialization) -->
+
+    <script>
+      // Variable (var, Let, const) (Declaration & Initialization)
+      // var se variable ko banana!
+      // var a; //variable ko declare krna!
+      // a = 12; //initialization of variable (variable ko pehli value dena) (Badd main ise aap update bhi kr skte ho!)
+      // var b = 12; //variable ko declare and initialize krna!
+      // c = 12; // Not recomended!
+
+      // var ka scope !
+      // var functional scoped hota hai !
+      // ise redeclare aur reassigned kiya ja skta hai!
+      // var main hoisting hoti hai, iska declare wala part uper chala jata h aur initialization part niche reh jata hai! ye TDZ main access krne per undefined deta hai!
+
+      // var score = 10;
+      // var score = 20; // in JS it's OK !
+      // let name = null;
+      // let score = [1, 20 , 30 , 50];
+      // const a = "b";
+      // let a = 9007199254740991n + 8n;
+
+      // Let se Variable ko banana !
+
+      // let d = 12; // declare and initialization of variable!
+      // d = 30; // Reassigned value for variable a;
+      // let e; // declared variable !
+      // e = 20; // initialize variable b
+
+      // let ka scope!
+      // let block({}) scoped hota hai!
+      // isse reassigned kya ja skta h per ise redeclare nhi kya ja skta hai!
+      // let main bhi hoisting hota hai per ise TDZ main access krne per ye ek reffernce error deta h ! ki value initialize nhi hai!
+
+      // let result = 30;
+      // let result = 50; // in JS it's not OK !
+
+      // const se variable banana !
+      // const doesn't makes things constant, it's protect variable not a value!
+      // let,const behave similarly || but const give more safety -- use it when you're not planning to reassign!
+
+      // const PI = 3.14;
+      // PI = 2.14159; // it,s not OK because const value is fixed it,s can not be changed !
+      // but agr main const main koi obj/arr ko hold krwaun toh uske content ko change kiya ja skta hai !
+
+      // const student = {name: "Riya" };
+      // student.name = "Priya"; // It's OK in JS !
+      // student = {};
+
+      // Block scope --> Code inside {} like in loops, if, etc.
+      // Function scope --> code inside of function
+      // let and const block ({}) scoped hota hai !
+      // var block scope ko ignore krta hai ----- jo ki bugs ka karan banta hai!
+
+
+      // let name = "gunjan";
+      // let nameCopy = [];
+      // name.forEach((element) => {
+      //   nameCopy.push(element);
+      // });
+      // console.log(nameCopy);
+
+
+      // console.log(name.length);
+      // // {
+      // var x = 15;
+      // let y = 10;
+      // const z = 30;
+      // }
+      // console.log(x);
+      // console.log(y);
+      // console.log(z);
+
+      // Hoisting ka prabhav var aur let per.
+
+      // console.log(nam);
+      // var nam ;
+
+      // console.log(p);
+      // let p = 15;
+
+      // mindset rule !
+      // Use const by default. Use let only when you plan to change the value !
+      // Avoid var -- it belong to the past
+
+      // Practice zone !
+      // Declare your name and city using const and your age using let!
+
+      // const name = "Md fazal";
+      // const city = "Chapra";
+
+      // let age = 20;
+
+      // let b = null;
+      // let a = 9007199254740991n;
+      // console.log(a + 1000n);
+
+      // Try this and observed the result!
+      // let q = 10;
+      // let q = 20; // type of syntax error "x" has been already declared!
+
+      //Guess the output:
+      // console.log(count);
+      // var count = 42; // The output should be 'undefined' !
+
+      // Create a const object and add a new key to it -- does it work?
+      // const employee = {name: "Md Fazal"};
+      // employee = {city: "chapra"}; // no it's not work because const variable can't be reassigned so we can't add a new key to it!
+
+      // try accessing a let variable before declairing it -- what error do you see?
+      // console.log(c); // gives a reffernece error //can't access 'c' before initialization! it also hoisted!
+      // let c = 45;
+
+      // Change a const array by pussing a value. will it throw an error?
+      // const fruits = ["Apple", "Banana", "Orange"];
+      // fruits.push("Guava"); // it will not throw an error in JS! because Array are still mutable(Changable)!
+      // console.log(fruits);
+
+      // Data Types + Type System.....
+      // In JS there are two types of DATA TYPEs!
+      // 1st ---> Primitive Data Types ----- Stored Directly!
+      // 2nd ---> Reference Data Types ----- Stored as memory references.
+
+      // -----> Primitive Data Types <-----
+      // String, Number, Boolean, Undefined, Null, Symbol, Bigint
+      // let x = 14;
+      // let y = x;
+      // y = 20; yaha per deep copy hota hai! | yani agar copy main kuch change krenge toh main variable mai koi change nhi hoga!
+
+      // String ---> Text ko store krta hai!
+      // "Hello", 'Fazal' // dono hi trike se String ko define kiya ja skta hai !
+
+      // Number ---> Any numeric Value
+      // 3, -9, 3.14 // numeric value ko directly likh skte hai!
+
+      // Boolean ---> True or False
+      // true or false // ye sirf conditional case main use kiya jata hai!
+
+      // Undefined ---> Variable ko declare toh kr diya but assigned nhi kiya!
+      // let s;
+      // console.log(s);
+
+      // Null ---> Intentional empty value
+      // let x = null;
+
+      // Symbol ---> Unique Identifier (rarely used!)
+
+      // Bigint ---> Very large Intigers // Number.MAX_SAFE_Integer;(isse aap sabse bari integer value check kr sakte ho!)
+      // 123456789012345678901234567890n
+      // Agar aapko sabse bari Integer value chahiye toh aap use krte ho [Number.MAX_SAFE_INTEGER]
+      // 9007199254740991 this is the Max Integer value in JS!
+
+      // let y = 9007199254740991;
+      // let z = 9007199254740991n + 3n;
+
+      // -----> Reference Data Types <-----
+      // Object, Arrays, Function
+      // these are not copied directly, but by reference || so in sab ki shallow copy banti hai! | agar main copy main change krunga toh main obj main bhi change hoga || yahan per obj copy nhi hhota balki sirf uska reference address copy hota hai!
+
+      // Object ---> {name: "Fazal", age: "18"}
+
+      // let score = {name: "Kholi", run: 14};
+      // let team = score;
+      // team.name = "Dhoni";
+      // team.run = "100";
+
+      // Array ---> [10, 20, 30]
+
+        //  let Cars = ["bmw", "farari", "olto"];
+        //  let vichel = Cars;
+        //  vichel[0] = "Mahendra";
+        //  console.log(vichel[0]);
+        //  console.log(Cars[0]);
+
+      // Function ---> function greet() {}
+
+      // ---> typeof Operator <---
+      // ise data ka type check krne ke liye use kiya jata hai;
+
+      // typeof "Fazal" // 'string'
+      // typeof 'Saniya' // 'string'
+      // typeof 2012 // 'number'
+      // typeof true // 'boolean'
+      // typeof undefined // 'undefined'
+      // typeof null // 'object'
+      // typeof NaN // 'number'
+      // typeof [] // 'object'
+      // typeof {} // 'object'
+      // typeof function name(params) { } // 'function'
+      // typeof false // 'boolean'
+      // typeof a // 'number'
+
+      // Note: type of null === "Object" is a bug, but ye JS ke shuruuat dino se hi hai ise abhi tak fix nhi kya gya hai!
+
+      // ---> Type Coercion (Auto-Conversion) <---
+      // JS kisi kisi operation main apne aap data ke type ko convert kr deta hai!
+      // For example!
+
+      // "5" + 1 // output '51' | number convert to string and + operator work as concatination!
+      // "5" - 1 // output '4'  | String convert to number!
+      // true + 1 // output '2' |
+      // null + 1 // output '1' |
+      // undefined + 1 // output 'NaN'|
+    //  x = null + 1
+    //  console.log(x)
+
+      // ---> Lose vs Strict Equality <---
+      // == compares Value with type conversion
+      // === compares Value + type(no conversion)
+
+      // 5 == "5" // true
+      // 5 === "5" // false
+
+      // Always prefare === for acurate comparison
+
+      // ---> NaN -- Not a Number <---
+      // typeof NaN  // 'number'|
+      // NaN ka mtlb hota h not a number || but iska type number hota hai!
+      // reality mai NaN ek failed numeric operation hai || 0/0, parseInt("abc") etc..
+
+      // ---> Truthy and Falsy Values <---
+      // Falsy Values ----> false, 0, "", undefined, NaN
+      // Truthy Values ----> "0", "false", [], {}, function() {}
+
+      // Examples:
+
+      // if("0") {
+      // console.log("Runs"); // "0" is s non-empty String = truthy
+      // }
+
+      // Practice Zone \\
+      // 1. Predict the Output
+
+      // console.log(null + 1);
+      // console.log("5" + 1);
+      // console.log("5" - 1);
+      // console.log(true + false);
+
+      // 2. Check types :
+
+      // console.log(typeof []);
+      // console.log(typeof null);
+      // console.log(typeof 123n);
+
+      // // 3. Truthy or Falsy?
+
+      // console.log(Boolean(0));
+      // console.log(Boolean("0"));
+      // console.log(Boolean([]));
+      // console.log(Boolean(undefined));
+      // console.log(Boolean(null))
+      // console.log(Boolean("null"))
+
+      // 4. Write a function isEmpty(Value) that checkes if a given value is "null", "undefined" or ""
+
+      // # 1st Method ----->(**)
+      // function isEmpty(Value) {
+      //     if(Value === ""){
+      //         return true;
+      //     } else if(Value === null) {
+      //         return true;
+      //     } else if(Value === undefined) {
+      //        return true;
+      //     } else {
+      //         return false;
+      //     }
+      // }
+
+      // let x; //testing
+      // console.log(isEmpty(x)); // testing
+
+      // # 2nd Method -----> (*****)
+      // function isEmpty(value) {
+      //    return (value === null ||
+      //    value === undefined ||
+      //    (typeof value === "string" && value.trim() === "" )
+      //     );
+      // }
+
+      // .trim() sirf string per kam krta h ! | ye string ke aage aur piche ke white space ko hata deta hai! | aur ek naya string bna kr deta hai!
+
+      // # 3rd Method ----->(***)
+      // function isEmpty(value) {
+      //     if(value === null ||
+      //     value === undefined ||
+      //     (typeof value === "string" && value.trim() === "")){
+      //         return true;
+      //     } else{
+      //         return false;
+      //     }
+      // }
+
+      // kabhi bhi boolean value ya kisi bhi another value ko jo function return  kr skta h use console main nhi likhna hai usse return main mention krna hai!
+
+      // 5. Compare with loose vs Strict!
+
+      // console.log(5 == "5"); // losse compare
+      // console.log(5 === "5"); // Strict compare
+
+      // -----> Operators <-----
+      // Operators JS ya kisi bhi programming language main ek special symbol or words hota hai jo values per kam krta hai!
+      // Operator wo chizz hai jo kisi bhi data per action krti hai!
+      // Operator ka use Calculation, Comparison, Logic, Assignment, TypeCheck main kiya jata hai!
+      // Operator = Verb of code | jaise sentence main verb kaam batata hai, waise hi code me operator batata hai data ke sath kya kam ho raha hai!
+      
+      // 1. Airthmetics Operators ---> Used for Basic Math!
+      // + Addition
+      // - subtraction
+      // * multiplication
+      // / division
+      // % modulus (remainder)
+      // ** exponentions (raised to the power)
+      // let a = 5**4
+      // console.log(a)
+
+      // let x = 2;
+      // let y = 5;
+      // console.log(x + y);
+      // console.log(x - y);
+      // console.log(x * y);
+      // console.log(x / y);
+      // console.log(x % y);
+      // console.log(x ** y);
+
+      // Examples:
+      // let a = 10; let b = 5;
+      // console.log(a + b); // 15
+      // console.log(a - b); // 5
+      // console.log(a / b); // 2
+      // console.log(a % b); // 0
+      // console.log(a ** b); // 100000
+      // let x = 5
+      // x /= 2
+      // console.log
+      // 2. Assignment Operators ---> Assign krta h value ko variable main!
+      // = assign value
+      // += a += b ==> a = a + b
+      // -= a -= b ==> a = a - b
+      // *= a *= b ==> a = a * b
+      // /=
+      // %=
+
+      //   let x = 10;
+      //   x += 20;
+      //   console.log(x);
+
+      // let x = 5;
+      // console.log(x);
+      // (x += 5);
+      // console.log(x);
+
+      // Example:
+      // let score = 5;
+      // console.log(score);
+      // score **= 2;
+      // console.log(score ** 3);
+
+      // console.log(score += 2);
+      // console.log(score *= 3);
+      // console.log(score -= 2);
+      // console.log(score %= 2);
+      // console.log(score /= 3);
+      // console.log(score);
+
+      // 3. Comparison Operators ----> Used in condition checked!
+      // == double equals (loose)
+      // === triple equals (Strict)
+      // != not equals (loose)
+      // !== not equals (Strict)
+      // >, <, <=, >=
+
+      // Examples:
+      // console.log(2 == "2"); // true
+      // console.log(5 === "5"); // false
+
+      // console.log(5 != "5"); //false
+      // console.log(5 !== "5"); // true
+
+      // let age = 61;
+      // if(age >= 18 && age <= 45){
+      //     console.log("You are under age");
+      // }
+      // else{
+      //     console.log("marne ka time aa gya h")
+      // }
+
+      // 4. Logical Operators ----> Used to combine multiple conditions!
+      // && AND -- sare condition true hona jaruri hai!
+      // || OR -- Kisi bhi ek condition ka true hona jaruri hai!
+      // ! NOT -- negates truthiness / mtlb ki kisi bhi value ki truthiness ko badal kr dekhata hai!
+      // !! this is used to check truthy or falsy values!
+
+      // Example:
+        // let age = 2; hasID = false;
+        // if (age >= 18 || hasID){
+        // console.log("Allowed");
+        // }
+
+      // 5. Unary Operators -----> Used on a single operand.
+      // + tries to convert to number
+      // - negates
+      // ++ increament
+      // -- decreament
+      // typeof {return data type}
+
+      // Example:
+      // let x = "5";
+      // console.log(+x); // 5 converted to number!
+
+        // let x = 5;
+        // console.log(++x);
+        // console.log(x);
+
+      // 6. Ternary Operator (Conditional) ----> Shorthand for if....else
+      // condition ? valueIfTrue : valueIfFalse
+
+      // Example:
+      // let score = 45;
+      // let grade = score > 50 ? "Pass" : score > 40 ? "2nd devision" : "fail";
+      // document.write(grade);
+
+      let score = 40;
+      let grade = score >= 90 ? "A-grade" : score >= 75 ? "B-grade" : score >= 55 ? "C-grade" : "fail";
+      document.write(grade);
+
+      // 7. typeof Operator ----> Ye ddata ke type ko batata hai!
+      // typeof 123 // "number"
+      // typeof "hi" // "String"
+      // typeof null // "object" (JS bug)
+      // typeof [] // "object"
+      // typeof {} // "object"
+      // typeof function(){} // "function"
+      // typeof(all data type except on undefined) // "function"
+
+      // <------  ! Mindset Rule ! ----->
+      // Opertators ka kam hota hai logic banana decision lene me help krna !
+      // Operator se hum -->
+      // Decision lete hai (true/false)
+      // Value ko combine krte hai
+      // Expression banate hai(Calculations + logic)
+
+      // Important tips ---->
+      // 1. === use kro instead of ==
+      // == sirf value check krta hai!
+      // === Value aur type dono check krta hai!
+      // isliye type bugs se bachne ke liye  === best hai!
+
+      // 2. Ternary Operator sirf quick decision ke liye use kiya jata hai!
+      // simple decision ke liye use kro
+      // Complex logic ke liye if..else best hota hai!
+
+      // 3. &&, ||, ! use krte time true/false socho!
+      // In operator ka kam truthy/falsy pe hota hai!
+      // && --> AND (dono true hona chahiye).
+      // || --> OR (ek bhi true ho toh challega).
+      // ! --> NOT (true ko false false ko true)
+      // hamesha socho result true hoga ya false!
+
+      // !!value is a quick trick to convert anything into a boolean
+      // Pre-increament ++i vs Post-increament i++ dono hi alag alag result dete hai
+
+      // ------> Practice Zone <-------
+      // 1. Predict
+      // console.log("10" + 1); // yaha per + operator concatenation ka kam kr raha hai kyunki yaha hm ek string ko ek no. ke sath add kr rahe hai so yaha no. ka type coirsion hokr string bn ja raha hai!
+      // console.log("10"-1); // - operator sirf ek hi kam krta h aur wo h subtraction ka work ye string ko number main change kr deta h kewal + operator hi dual work kr raha hota hai addition + concatination!
+      // console.log(true + false); // we know that true aur false ka datatype boolean h per phir bhi iska output 1 aata h kyunki true ki exact value 1 h aur false ki exact value 0 h so agar main khu ki koi event khud main 1 h iska mtlb main keh raha hu ki wah true h as similar to false so dono ko add krne per 1 + 0 = 1 aata hai!
+      // console.log(!!"sheriyans"); // ! ye ek logical operator h jo data ki real boolean value ko badal deta hai. so agar main !! ka use kru toh ye pehle dat ki real boolean value ko badlega phir dubara badlega aur jo nyi boolean value aayegi wo uss data type ka real boolean value hoga!
+
+      // 2. Convert using unary +
+      // let str = "42";
+      // let num = +str;
+      // console.log(num); // 42
+      //   let str = "Chacha";
+      //   let num = +str;
+      //   console.log(num); // NaN
+      // Ek jadu hota hai, kisi bhi string ke sath unary operator (+,-) ka use krne se string ka type coersion ho jata hai aur wo number bn jata hai!
+
+      // 3. Use ternary:
+      // let age = 17;
+      // let msg = age >= 18 ? "Adult" : "Minor";
+      // console.log(msg);
+
+      // 4. Build a calculator:
+      // Using switch + airthmetic operators
+      //   function calc(a, b, operator) {
+      //     let result;
+      //     switch (operator) {
+      //       case "+":
+      //         result = a + b;
+      //         break;
+      //       case "-":
+      //         result = a - b;
+      //         break;
+      //       case "*":
+      //         result = a * b;
+      //         break;
+      //       case "/":
+      //         result = a / b;
+      //         break;
+      //       case "%":
+      //         result = a % b;
+      //         break;
+      //       case "**":
+      //         result = a ** b;
+      //         break;
+      //     }
+      //     return result;
+      //   }
+      //   document.write(calc(4, 2, "+"));
+      //   console.log(calc(4, 5, "+"));
+
+      // 5. Score logic:
+      // print "Excelent", "Good", "Average", or "Fails" based on ranges
+      // -------
+      // let marks = 75;
+      // let result = marks > 80 ? "Excelent" : marks > 70 ? "Good" : marks >= 50 ? "Average" : "Fail";
+      // document.write(result);
+
+      // -----> Control Flow <-----
+      // if, else-if, else
+      // Switch Case
+      // Early return pattern
+
+      // ---> Control flow ka mtlb hota hai
+      // . Program ka flow decide krna!
+      // . Kaun sa code kab, kaise aur kitne bar chalega!
+
+      // ---> JavaScript main control flow bilkul ek traffic signal jaisa hota hai!
+      // yellow --> Decision lega!
+      // Green --> Code Chalega!
+      // Red --> Code nhi chalega!
+
+      // ---> if, else-if, else (Decision making) <---
+      // Ye statements decision lene ke liye use hota hai.
+
+      // if --> Agar condition true hai --> code chalega!
+      //    --> Agar condition false hai --> skip ho jayega!
+
+      // if(condition){
+      //    // Code
+      // }
+
+      // if-else --> Agar condition true hai --> if block chalega!
+      //         --> Agar condition false hai --> else block chalega!
+
+      // if(condition) {
+      //    // true wala code
+      // } else {
+      //    // false wala code
+      // }
+
+      // if, else-if, else ---> pehle if check hota hai, agar false --> else-if check hota hai, sab false ho jaye --> else chalega!
+
+      // one time main ek hi block cage excute hota hai!
+      // if(condition1){
+      //    // condition1 true
+      // } else if(condition2){
+      //    // condition2 true
+      // } else {
+      //    // koi bhi true nhi ho tab yeh chalega
+      // }
+
+      // if is a english word that means is yadi;
+      // condition is nothing but operator(comparison, logical);
+      // condition is a gate of block  cage // condition true hoga  tab gate khulega!
+      // block cage {} --> iske andar sara code exist krta h wo code jo condition true hone per chalne wala h
+      // else is that case jiske pass koi condition nhi hta that means iske pass koi gate nhi hota! yani agar koi condition true nhi hua than else ka code khulega hi khulega!
+
+      // Example(Marks ka)
+      // let marks = 78;
+      // if (marks >= 90) {
+      //   console.log("A");
+      // } else if (marks >= 75) {
+      //   console.log("B");
+      // } else {
+      //   console.log("C");
+      // }
+
+      // Important points :
+      // *** condition uper se niche check hota hai!
+      // **  jaise hi koi condition true milti hai --> Baki check nhi hota;
+      // *   else tab chalta hai jab sab condition false ho jati hai;
+
+      // ---> Switch-Case <---
+      // Switch - Case ka use tab hota hai jab ek hi variable ko multiple value se check krna ho.
+      // Matlab :
+      // "Ye value kya hai ? Agar 'A' ho to ye kro, 'B' ho to ye kro, Warna kuch aur."
+      // Switch(value){
+      //   case value1:
+      //     //code
+      //     break;
+      //   case value2:
+      //     //code
+      //     break;
+      //   default :
+      //     // fallback
+      // }
+
+      // Kaise kam krta hai:
+      // Switch(value) --> yaha jo bhi value daloge uske niche case ki value ko compare krega
+      // Case value1 : ---> agar match kr jata  hai tab andar ka code chalega!
+      // break; ---> yahi ruk jao iske aage ka code execute mt kro(bahut important!)
+      // default; ---> agar koi case match nhi hua tab yeh code chalega!
+
+      // Real Example(fruit wala)
+      // let fruit = "apple";
+      // switch(fruit){
+      //   case "banana" :
+      //     console.log("yellow");
+      //     break;
+      //   case "apple" :
+      //     console.log("red");
+      //     break;
+      //   default :
+      //     console.log("Unknown");
+      // }
+
+      // output "red";
+      // kyunki fruit = "apple" hai isliye "apple" wala case match ho gya.
+
+      // important point(break kyun jaruri hai):
+      // Agar break nhi lagaya toh :
+      //    . to next case ka code bhi chal jata hai.
+      //    . isko fall through kehte hai.
+      // Isliye har case ke badd break likhna jaroori hai.
+
+      // ---> Early return pattern <---
+      // Iska mtlb hota hai:
+      // condition galat ho to function ko turant return kr do!
+
+      // Example :-
+      // function checkAge(age){
+      //   if(age < 18) return "Denied";
+      //   return "Allowed" ;
+      // }
+
+      // Agar age < 18 ho toh sidha "denied return"
+      // neeche ka code nhi chalega
+      // Warna "Allowed" return hoga
+
+      // ------>/////////<--------
+
+      // isse code clean rehta hai
+      // deep if-else se bach jate hai
+
+      // ----> Common Confusions <-----
+      // Switch case break ke binba sab cases chala deta hai!
+      // if-else top se down chalta hai(order important hai)
+      // if main truthy aur falsy values bhi use kr skte ho!
+
+      // ----> Mindset Tip <-----
+      // Conntrol flow === Program ka desicion lene ka tariqa;
+      // Simple likho, Readable rakho.
+      // Zyada nesting avoid kro.
+      // Need ho toh early return use kro.
+
+      // if-else ka example
+      // let marks = 75;
+      // if(marks >= 90){
+      //   console.log("A-grade");
+      // } else if (marks >= 60){
+      //   console.log("B-grade");
+      // } else{
+      //   console.log("Fail");
+      // }
+      // yahan range check ho raha h!
+      // Switch yahan kam nhi krega!
+
+      // Switch-case example
+      // let day = "Sunday";
+      // switch(day){
+      //   case "Monday" :
+      //     console.log("Start of week");
+      //     break;
+      //   case "Sunday" :
+      //     console.log("Holiday");
+      //     break;
+      //   default :
+      //     console.log("Normal day");
+      // }
+      // Simple & redable
+      // Multiple equals check ke liye best hai!
+
+      // Example dono ke liye:
+      // if-else(zyada code);
+      // let color = "red";
+      // if(color === "red"){
+      //   console.log("Stop");
+      // } else if(color === "yellow"){
+      //   console.log("Wait");
+      // } else if(color === "green"){
+      //   console.log("Go");
+      // } else{
+      //   console.log("Invalid input");
+      // }
+
+      // Switch-case(clean code)
+      // let color = "red";
+      // switch(color){
+      //   case "red" :
+      //     console.log("Stop");
+      //     break;
+      //   case "yellow" :
+      //     console.log("Wait");
+      //     break;
+      //   case "green" :
+      //     console.log("Go");
+      //     break;
+      //   default :
+      //     console.log("Invalid");
+      // }
+
+      // ---->Kab kya Use kre?<----
+
+      // -----Use if-else jab:-----
+      // <, >, <=, >=, &&, || inme se koi ho condition banane main
+      // Range checking ho
+      // Complex logic ho
+
+      // -----Use Switch case jab:---
+      // Ek hi variable ho
+      // Fixed values ho
+      // Menu, days, colors, options ho!
+
+      // ----> Loops <----
+      // Loops help krta h hmari kisi code ko bar-bar repeat krne main! without rewritting it.
+      // agar koi aisa kam ho jise bar-bar krna ho than we use loop!
+      // e.g., printing 1-10, going through an array, or checking each charater in a string.
+      // loops are the backbone of programming!
+
+      // ---> types of Loops <---
+      // 1st --> for loop
+      // 2nd --> while loop
+      // 3rd --> do-while loop
+
+      // for loop -> Syntax is.
+      // for(start; end; change){
+      // code;
+      // }
+
+      // ----> Example <----
+      // for(let i = 0; i<11; i++){
+      //   console.log(i);
+      //   // console.log("hlw")
+      // }
+
+      // let i;
+      // for(i = 1; i<11; i++){
+      //   console.log(i);
+      // }
+      // console.log(i);
+
+      // start from i = 1;
+      // Run till i < 11;
+      // i increase each time
+
+      // While loop -> Syntax is.
+      // start
+      // while(end){
+      //   // code;
+      //   change
+      // }
+
+      // condition is checked before running
+
+      // ----> Example <----
+      // let i = 0;
+      // while(i > 6){
+      //   console.log(i);
+      //   i++;
+      // }
+
+      // do-While loop -> Syntax is.
+      // start;
+      // do {
+      //   // code
+      //   change;
+      // } while(end);
+
+      // Runs at least once, even if condition is false
+
+      // ----> Example <----
+      // let i = 1;
+      // do{
+      //   console.log(i);
+      //   i++;
+      // } while(i < 26);
+
+      // ----> Break & Continue <----
+      // break : Exit loop completely
+      // continue : Skip current iteration and move to next
+
+      // for(let i = 1; i <= 5; i++) {
+      //   if (i === 3){
+      //     console.log("hii");
+      //     continue;
+      //   }
+      //   if (i === 4) continue;
+      //   console.log(i); // after 3 loop will be stop!
+
+      // }
+
+      // for (let i = 1; i <= 5; i++) {
+      //   if (i === 3) continue;
+      //   console.log(i); // skip 3
+      // }
+
+      
+    </script>
+  </body>
+</html>
